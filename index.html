@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Gerador de Questionário</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Quiz</title>
+    <style>
+        body {
+            font-family: Baskerville, sans-serif;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .questions {
+            margin-bottom: 20px;
+        }
+        .question {
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .question img {
+            max-width: 100%;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .option-label .circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: black;
+            color: white;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+        }
+        .question input[type="radio"] {
+            margin-right: 10px;
+            margin-left: 10px;
+        }
+        .correct {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .results {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gerador de Questionário</h1>
+        <form id="quizForm">
+            <div class="form-group">
+                <label for="enunciado">Enunciado:</label>
+                <input type="text" id="enunciado" required>
+            </div>
+            <div class="form-group">
+                <label for="imageUrl">URL da Imagem:</label>
+                <input type="text" id="imageUrl">
+            </div>
+            <div class="form-group">
+                <label for="pergunta">Pergunta:</label>
+                <input type="text" id="pergunta" required>
+            </div>
+            <div class="form-group">
+                <label for="option1">Opção 1:</label>
+                <input type="text" id="option1" required>
+            </div>
+            <div class="form-group">
+                <label for="option2">Opção 2:</label>
+                <input type="text" id="option2" required>
+            </div>
+            <div class="form-group">
+                <label for="option3">Opção 3:</label>
+                <input type="text" id="option3" required>
+            </div>
+            <div class="form-group">
+                <label for="option4">Opção 4:</label>
+                <input type="text" id="option4" required>
+            </div>
+            <div class="form-group">
+                <label for="correctOption">Resposta Correta:</label>
+                <select id="correctOption" required>
+                    <option value="option1">Opção 1</option>
+                    <option value="option2">Opção 2</option>
+                    <option value="option3">Opção 3</option>
+                    <option value="option4">Opção 4</option>
+                </select>
+            </div>
+            <button type="button" onclick="addQuestion()">Adicionar Pergunta</button>
+        </form>
+        <div class="questions" id="questionsContainer"></div>
+        <button onclick="downloadQuiz()">Baixar Código HTML</button>
+    </div>
+
+    <script>
+        const questionsContainer = document.getElementById('questionsContainer');
+        let questionCount = 0;
+
+        function addQuestion() {
+            const enunciadoText = document.getElementById('enunciado').value;
+            const imageUrl = document.getElementById('imageUrl').value;
+            const perguntaText = document.getElementById('pergunta').value;
+            const option1Text = document.getElementById('option1').value;
+            const option2Text = document.getElementById('option2').value;
+            const option3Text = document.getElementById('option3').value;
+            const option4Text = document.getElementById('option4').value;
+            const correctOption = document.getElementById('correctOption').value;
+
+            if (enunciadoText && perguntaText && option1Text && option2Text && option3Text && option4Text && correctOption) {
+                questionCount++;
+                let questionHtml = `
+                    <div class="question">
+                        <p>${questionCount}. ${enunciadoText}</p>
+                `;
+                if (imageUrl) {
+                    questionHtml += `<img src="${imageUrl}" alt="Imagem da Pergunta">`;
+                }
+                questionHtml += `
+                        <p>${perguntaText}</p>
+                        <p>Escolha a resposta correta:</p>
+                        <label class="option-label"><div class="circle">A</div><input type="radio" name="q${questionCount}" value="option1" ${correctOption === 'option1' ? 'data-correct="true"' : ''}> ${option1Text}</label>
+                        <label class="option-label"><div class="circle">B</div><input type="radio" name="q${questionCount}" value="option2" ${correctOption === 'option2' ? 'data-correct="true"' : ''}> ${option2Text}</label>
+                        <label class="option-label"><div class="circle">C</div><input type="radio" name="q${questionCount}" value="option3" ${correctOption === 'option3' ? 'data-correct="true"' : ''}> ${option3Text}</label>
+                        <label class="option-label"><div class="circle">D</div><input type="radio" name="q${questionCount}" value="option4" ${correctOption === 'option4' ? 'data-correct="true"' : ''}> ${option4Text}</label>
+                    </div>
+                `;
+                questionsContainer.insertAdjacentHTML('beforeend', questionHtml);
+                document.getElementById('quizForm').reset();
+            }
+        }
+
+        function downloadQuiz() {
+            const questions = document.querySelectorAll('.question');
+            let quizHtml = `
+                <!DOCTYPE html>
+                <html lang="pt-BR">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Quiz</title>
+                    <style>
+                        body {
+                            font-family: Baskerville, sans-serif;
+                            padding: 20px;
+                            background-color: #f0f8ff;
+                        }
+                        .question {
+                            margin-bottom: 25px;
+                            border: 1px solid #ccc;
+                            border-radius: 10px;
+                            overflow: hidden;
+                            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                            background-color: white;
+                        }
+                        .question-header {
+                            background-color: #003366;
+                            color: white;
+                            padding: 10px;
+                            font-weight: bold;
+                            font-size: 18px;
+                            border-top-left-radius: 10px;
+                            border-top-right-radius: 10px;
+                        }
+                        .question-content {
+                            padding: 15px;
+                        }
+                        .question img {
+                            max-width: 100%;
+                            margin: 10px 0;
+                            border: 1px solid #ddd;
+                            border-radius: 5px;
+                        }
+                        .option-label {
+                            display: flex;
+                            align-items: center;
+                            margin-bottom: 10px;
+                        }
+                        .option-label .circle {
+                            width: 20px;
+                            height: 20px;
+                            border-radius: 50%;
+                            background-color: black;
+                            color: white;
+                            display: inline-flex;
+                            justify-content: center;
+                            align-items: center;
+                            margin-right: 10px;
+                            font-weight: bold;
+                        }
+                        .question input[type="radio"] {
+                            margin-right: 10px;
+                            margin-left: 10px;
+                        }
+                        .correct {
+                            background-color: #d4edda;
+                            border-color: #c3e6cb;
+                        }
+                        .incorrect {
+                            background-color: #f8d7da;
+                            border-color: #f5c6cb;
+                        }
+                        .results {
+                            margin-top: 20px;
+                            font-weight: bold;
+                            font-size: 18px;
+                        }
+                        button {
+                            padding: 10px 20px;
+                            background-color: #28a745;
+                            color: white;
+                            border: none;
+                            border-radius: 5px;
+                            font-size: 16px;
+                            cursor: pointer;
+                        }
+                        button:hover {
+                            background-color: #218838;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>Quiz Interativo</h1>
+                    <div class="questions">
+            `;
+
+            questions.forEach((question, index) => {
+                const enunciadoText = question.querySelector('p').textContent;
+                const imgElement = question.querySelector('img');
+                const perguntaText = question.querySelectorAll('p')[1].textContent;
+                const options = question.querySelectorAll('input[type="radio"]');
+
+                quizHtml += `
+                    <div class="question">
+                        <div class="question-header">Questão ${index + 1}</div>
+                        <div class="question-content">
+                            <p>${enunciadoText}</p>
+                `;
+
+                if (imgElement) {
+                    quizHtml += `<img src="${imgElement.src}" alt="Imagem da Pergunta">`;
+                }
+
+                quizHtml += `<p>${perguntaText}</p><p>Escolha a resposta correta:</p>`;
+                options.forEach((option, idx) => {
+                    const letter = String.fromCharCode(65 + idx);
+                    quizHtml += `
+                        <label class="option-label">
+                            <div class="circle">${letter}</div>
+                            <input type="radio" name="q${index + 1}" ${option.hasAttribute('data-correct') ? 'data-correct="true"' : ''}>
+                            ${option.nextSibling.textContent.trim()}
+                        </label>
+                    `;
+                });
+
+                quizHtml += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            quizHtml += `
+                <button onclick="checkScore()">Verificar Pontuação</button>
+                <div id="results" class="results"></div>
+                <script>
+                    function checkScore() {
+                        const questions = document.querySelectorAll('.question');
+                        let score = 0;
+                        questions.forEach((question) => {
+                            const correctOption = question.querySelector('input[data-correct="true"]');
+                            const selectedOption = question.querySelector('input[type="radio"]:checked');
+                            if (correctOption) {
+                                correctOption.closest('.option-label').classList.add('correct');
+                            }
+                            if (selectedOption && !selectedOption.hasAttribute('data-correct')) {
+                                selectedOption.closest('.option-label').classList.add('incorrect');
+                            } else if (selectedOption && selectedOption.hasAttribute('data-correct')) {
+                                score++;
+                            }
+                        });
+                        const percentageScore = (score / questions.length) * 100;
+                        document.getElementById('results').textContent = 'Pontuação: ' + percentageScore.toFixed(2) + '%';
+                    }
+                <\/script>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([quizHtml], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'quiz.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
